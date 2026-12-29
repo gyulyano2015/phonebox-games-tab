@@ -1,0 +1,27 @@
+name: Build Collector (Win11 x64 Self-Contained)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Publish self-contained collector for win-x64
+        run: dotnet publish collector -c Release -r win-x64 --self-contained true -o bin
+
+      - name: Upload compiled bin folder
+        uses: actions/upload-artifact@v4
+        with:
+          name: collector-bin-win-x64
+          path: bin/
